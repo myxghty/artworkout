@@ -2,7 +2,7 @@
 
 ColorTogether is a website that brings people far away from eachother, together. Draw together in real time. Create a room, send the invite link to a far away friend, and doodle on the same canvas, watching each other's strokes and cursors move live.
 
-**Live Demo:** [ColorTogether]
+**Live Demo:** [ColorTogether](https://myxghty.github.io/artworkout/)
 
 
 ## Features
