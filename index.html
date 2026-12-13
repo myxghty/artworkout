@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColorTogether</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lobby: create or join a room -->
+  <main id="lobby" class="lobby">
+    <div class="card">
+      <h1>ColorTogether</h1>
+      <p class="tagline">Draw together in real time. Create a room, share the code, and doodle with a friend.</p>
+
+      <p id="invite-hint" class="invite-hint" hidden></p>
+
+      <input id="name-input" class="name-input" type="text" maxlength="20"
+             placeholder="Your name (optional)" autocomplete="nickname" aria-label="Your name">
+
+      <button id="create-btn" class="btn primary">Create a room</button>
+
+      <div class="divider"><span>or join one</span></div>
+
+      <form id="join-form" class="join-form">
+        <input id="code-input" type="text" maxlength="6" placeholder="ROOM CODE"
+               autocomplete="off" spellcheck="false" aria-label="Room code">
+        <button type="submit" class="btn">Join</button>
+      </form>
+
+      <p id="lobby-error" class="error" hidden></p>
+    </div>
+  </main>
+
+  <!-- Room: toolbar + canvas -->
+  <section id="room" class="room" hidden>
+    <header class="toolbar">
+      <div class="room-info">
+        <span class="label">Room</span>
+        <strong id="room-code" class="code">------</strong>
+        <button id="copy-btn" class="btn small">Copy invite link</button>
+        <span id="online-count" class="online">1 online</span>
+        <span id="me-label" class="me-label"></span>
+      </div>
+
+      <div class="tools">
+      <div class="actions">
+        <button id="undo-btn" class="btn small icon-btn" title="Undo" aria-label="Undo">
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+        <button id="redo-btn" class="btn small icon-btn" title="Redo" aria-label="Redo">
+            <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+        </button>
+      </div>
+        <div class="palette">
+          <!-- Preset colours are added here by app.js -->
+          <div id="swatches" class="swatches"></div>
+
+          <!-- Rainbow ring showing the current colour; opens the colour picker -->
+          <button id="picker-btn" class="picker-btn" type="button" title="More colours" aria-label="Open colour picker">
+            <span class="dot"></span>
+          </button>
+        </div>
+        <label class="tool">Size
+          <input id="size-input" type="range" min="1" max="20" value="4">
+        </label>
+        <div class="music-controls">
+          <button id="music-btn" class="btn small">🎵 Music: Off</button>
+          <button id="next-btn" class="btn small icon-btn" title="Next track" aria-label="Next track">
+            <svg viewBox="0 0 24 24"><path d="m6 5 10 7-10 7z"/><path d="M19 5v14"/></svg>
+          </button>
+        </div>
+        <button id="eraser-btn" class="btn small">Eraser</button>
+        <button id="clear-btn" class="btn small danger">Clear</button>
+        <button id="leave-btn" class="btn small">Leave</button>
+        <button id="save-btn" class="btn small">Save as PNG</button>
+    </div>
+    </header>
+
+    <div class="canvas-wrap">
+      <div class="board">
+        <canvas id="canvas"></canvas>
+        <!-- Other people's pointers are drawn on top of the canvas here -->
+        <div id="cursors" class="cursor-layer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colour picker popup -->
+  <div id="picker-panel" class="picker-panel" hidden>
+    <div class="color-wheel">
+      <div class="wheel-dark"></div>
+      <div class="wheel-marker"></div>
+    </div>
+
+    <div class="picker-row">
+      <span class="picker-preview"></span>
+      <div class="hex-box">
+        <input class="hex-input" type="text" maxlength="7" spellcheck="false"
+               autocomplete="off" aria-label="Hex colour code">
+      </div>
+    </div>
+
+    <label class="slider-row"><span>Red</span>
+      <input class="slider" data-slider="r" type="range" min="0" max="255"><output data-out="r"></output>
+    </label>
+    <label class="slider-row"><span>Green</span>
+      <input class="slider" data-slider="g" type="range" min="0" max="255"><output data-out="g"></output>
+    </label>
+    <label class="slider-row"><span>Blue</span>
+      <input class="slider" data-slider="b" type="range" min="0" max="255"><output data-out="b"></output>
+    </label>
+    <label class="slider-row"><span>Saturation</span>
+      <input class="slider" data-slider="s" type="range" min="0" max="100"><output data-out="s"></output>
+    </label>
+    <label class="slider-row"><span>Brightness</span>
+      <input class="slider" data-slider="v" type="range" min="0" max="100"><output data-out="v"></output>
+    </label>
+  </div>
+
+  <!-- Small pop-up messages -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
